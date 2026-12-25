@@ -5,8 +5,10 @@
 // to order n^3 on WGS 84 (error < 1 mm inside zone 40R), including Dubai
 // mainland and Hatta enclave polygon disambiguation (~100 km square overlap).
 //
-// Open data catalog: https://taza.ae/open-data/
-// Interactive Dubai map: https://taza.ae/
+// The JavaScript and Python library with the shared test vectors is
+// https://github.com/taza-ae/makani.
+//
+// Source: Taza (https://taza.ae), makani-go. MIT licence.
 package makani
 
 import (
@@ -64,8 +66,9 @@ var (
 		{56.05, 24.88}, {56.07, 24.73}, {56.115, 24.725}, {56.215, 24.78}, {56.22, 24.86},
 	}
 
-	prefixRe    = regexp.MustCompile(`(?i)^(makani|مكاني)\s*(no\.?|number|رقم)?\s*:?\s*`)
-	separatorRe = regexp.MustCompile("[\u00A0\u200F\u200E\\s\\-_.,/]+")
+	// Spaces include the Unicode space separators (no-break, thin, narrow), as in the JavaScript library.
+	prefixRe    = regexp.MustCompile(`(?i)^(makani|مكاني)[\s\p{Z}]*(no\.?|number|رقم)?[\s\p{Z}]*:?[\s\p{Z}]*`)
+	separatorRe = regexp.MustCompile(`[\s\p{Z}\x{200E}\x{200F}\x{FEFF}\-_.,/]+`)
 	tenDigitsRe = regexp.MustCompile(`^\d{10}$`)
 	mgrsRe      = regexp.MustCompile(`^40R([A-H])([A-V])(\d{5})(\d{5})$`)
 
