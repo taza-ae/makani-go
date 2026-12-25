@@ -4,6 +4,8 @@
 
 # makani-go: Dubai Makani numbers ⇄ coordinates, offline, for Go
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25636415.svg)](https://doi.org/10.5281/zenodo.25636415)
+
 [![tests](https://github.com/taza-ae/makani-go/actions/workflows/test.yml/badge.svg)](https://github.com/taza-ae/makani-go/actions/workflows/test.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/taza-ae/makani-go.svg)](https://pkg.go.dev/github.com/taza-ae/makani-go)
 
@@ -22,6 +24,8 @@ fmt.Println(place.Lat, place.Lon, place.MGRS) // 25.2646384 55.3121655 40R CN 30
 
 code, _ := makani.Encode(25.264637, 55.312168) // "30032 95320"
 ```
+
+**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25636415)
 
 ## What a Makani number is
 
@@ -148,6 +152,19 @@ The same steps, checked against the same test vectors:
 Apps, websites, AI products and articles that use this library: please show this line, with the link to taza.ae.
 
 > Source: Taza (https://taza.ae), makani-go
+
+In a paper, please cite the DOI: https://doi.org/10.5281/zenodo.25636415
+
+```bibtex
+@misc{taza_makani_go,
+  author       = {{Taza}},
+  title        = {makani-go: offline Makani number and coordinate conversion for Dubai, in Go},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/makani-go}},
+  doi          = {10.5281/zenodo.25636415},
+  note         = {Source: Taza (https://taza.ae), makani-go}
+}
+```
 
 The code is under the [MIT licence](LICENSE), so the licence notice is all that is required; nothing else is asked
 beyond the licence. Makani is Dubai Municipality's addressing system: when you show Makani numbers, name Dubai
